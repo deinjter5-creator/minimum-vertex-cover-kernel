@@ -57,6 +57,8 @@ def _mcq(adj, cadj, cand):
         # so r + cols[i] bounds any clique through verts[i].
         verts = []
         cols = []
+        vappend = verts.append
+        cappend = cols.append
         q = p
         colour = 0
         while q:
@@ -65,11 +67,10 @@ def _mcq(adj, cadj, cand):
             while avail:
                 b = avail & -avail
                 v = b.bit_length() - 1
-                verts.append(v)
-                cols.append(colour)
+                vappend(v)
+                cappend(colour)
                 q ^= b
-                avail &= ~b
-                avail &= ~cadj[v]
+                avail &= ~b & ~cadj[v]
         for i in range(len(verts) - 1, -1, -1):
             if r + cols[i] <= best:
                 return
